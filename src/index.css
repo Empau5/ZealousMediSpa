@@ -1,0 +1,258 @@
+/* 
+ * DESIGN PHILOSOPHY: Modern Botanical Luxury
+ * Color Palette: Ivory white, dusty rose, sage green, warm gold
+ * Typography: Playfair Display (headings) + Nunito (body)
+ * Aesthetic: Premium spa ambience with botanical accents and soft animations
+ */
+
+@import "tailwindcss";
+/* @import "tw-animate-css"; */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Modern Botanical Luxury Palette */
+  --radius: 0.75rem;
+  
+  /* Ivory white background */
+  --background: oklch(0.985 0.008 85);
+  --foreground: oklch(0.22 0.015 55);
+  
+  /* Card: warm white */
+  --card: oklch(0.995 0.004 85);
+  --card-foreground: oklch(0.22 0.015 55);
+  
+  --popover: oklch(0.995 0.004 85);
+  --popover-foreground: oklch(0.22 0.015 55);
+  
+  /* Primary: dusty rose */
+  --primary: oklch(0.62 0.09 15);
+  --primary-foreground: oklch(0.99 0.004 85);
+  
+  /* Secondary: sage green */
+  --secondary: oklch(0.88 0.04 145);
+  --secondary-foreground: oklch(0.28 0.04 145);
+  
+  /* Muted: warm ivory */
+  --muted: oklch(0.96 0.008 85);
+  --muted-foreground: oklch(0.52 0.02 55);
+  
+  /* Accent: warm gold */
+  --accent: oklch(0.82 0.08 75);
+  --accent-foreground: oklch(0.25 0.04 55);
+  
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  
+  --border: oklch(0.9 0.015 75);
+  --input: oklch(0.92 0.012 75);
+  --ring: oklch(0.62 0.09 15);
+  
+  --chart-1: oklch(0.62 0.09 15);
+  --chart-2: oklch(0.65 0.08 145);
+  --chart-3: oklch(0.82 0.08 75);
+  --chart-4: oklch(0.72 0.06 200);
+  --chart-5: oklch(0.55 0.07 55);
+  
+  --sidebar: oklch(0.995 0.004 85);
+  --sidebar-foreground: oklch(0.22 0.015 55);
+  --sidebar-primary: oklch(0.62 0.09 15);
+  --sidebar-primary-foreground: oklch(0.99 0.004 85);
+  --sidebar-accent: oklch(0.96 0.008 85);
+  --sidebar-accent-foreground: oklch(0.22 0.015 55);
+  --sidebar-border: oklch(0.9 0.015 75);
+  --sidebar-ring: oklch(0.62 0.09 15);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Botanical Luxury Custom Utilities */
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* Frosted glass card effect */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  /* Soft botanical gradient backgrounds */
+  .bg-botanical {
+    background: linear-gradient(135deg, oklch(0.985 0.008 85) 0%, oklch(0.97 0.015 85) 50%, oklch(0.96 0.02 145) 100%);
+  }
+
+  .bg-rose-soft {
+    background: linear-gradient(135deg, oklch(0.97 0.015 15) 0%, oklch(0.99 0.008 85) 100%);
+  }
+
+  /* Animated underline for links */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.3s ease;
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Fade in up animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  /* Stagger delays */
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+
+  /* Gold accent line */
+  .gold-accent {
+    display: inline-block;
+    width: 3rem;
+    height: 2px;
+    background: oklch(0.72 0.1 75);
+  }
+
+  /* Wave divider */
+  .wave-divider {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .wave-divider svg {
+    display: block;
+    width: 100%;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
